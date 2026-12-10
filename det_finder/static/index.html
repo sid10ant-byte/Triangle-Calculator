@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <title>Triangle — land area calculator</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Triangle calculator home">
+          <span class="brand-mark" aria-hidden="true">△</span>
+          <span>fieldnotes<span class="brand-dot">.</span></span>
+        </a>
+        <span class="topbar-note"><span class="status-dot"></span> Coordinate area calculator</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">A little geometry, made simple</p>
+        <h1 id="page-title">Measure the land<br><span>between three points.</span></h1>
+        <p class="intro-copy">Enter the coordinates of your plot. We’ll calculate its area and show you how the points fit together.</p>
+      </section>
+
+      <section class="workspace" aria-label="Triangle area calculator">
+        <div class="form-panel panel">
+          <div class="panel-heading">
+            <div>
+              <p class="step-label">YOUR PLOT</p>
+              <h2>Where are the corners?</h2>
+            </div>
+            <span class="coordinate-badge">x, y</span>
+          </div>
+
+          <p class="form-help">Add the x and y coordinates for each corner of your triangle.</p>
+
+          <form id="triangle-form">
+            <div class="coordinate-list">
+              <fieldset class="coordinate-row point-a">
+                <legend class="visually-hidden">Point A</legend>
+                <span class="point-letter" aria-hidden="true">A</span>
+                <div class="coordinate-field">
+                  <label for="ax">x</label>
+                  <input id="ax" name="ax" type="number" step="any" value="2" required>
+                </div>
+                <div class="coordinate-field">
+                  <label for="ay">y</label>
+                  <input id="ay" name="ay" type="number" step="any" value="3" required>
+                </div>
+              </fieldset>
+              <fieldset class="coordinate-row point-b">
+                <legend class="visually-hidden">Point B</legend>
+                <span class="point-letter" aria-hidden="true">B</span>
+                <div class="coordinate-field">
+                  <label for="bx">x</label>
+                  <input id="bx" name="bx" type="number" step="any" value="8" required>
+                </div>
+                <div class="coordinate-field">
+                  <label for="by">y</label>
+                  <input id="by" name="by" type="number" step="any" value="3" required>
+                </div>
+              </fieldset>
+              <fieldset class="coordinate-row point-c">
+                <legend class="visually-hidden">Point C</legend>
+                <span class="point-letter" aria-hidden="true">C</span>
+                <div class="coordinate-field">
+                  <label for="cx">x</label>
+                  <input id="cx" name="cx" type="number" step="any" value="5" required>
+                </div>
+                <div class="coordinate-field">
+                  <label for="cy">y</label>
+                  <input id="cy" name="cy" type="number" step="any" value="7" required>
+                </div>
+              </fieldset>
+            </div>
+
+            <p class="unit-note">Use the same unit for every coordinate. The result is in square units.</p>
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+
+            <div class="form-actions">
+              <button class="button button-primary" type="submit">
+                <span>Calculate area</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              <button class="button button-text" id="example-button" type="button">Load example</button>
+            </div>
+          </form>
+
+          <div class="formula-note">
+            <span class="formula-icon" aria-hidden="true">½</span>
+            <p><strong>The shoelace formula</strong><br>Area = ½ × |x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)|</p>
+          </div>
+        </div>
+
+        <div class="result-column">
+          <section class="result-panel panel" aria-labelledby="result-title" aria-live="polite">
+            <div class="panel-heading">
+              <div>
+                <p class="step-label">YOUR RESULT</p>
+                <h2 id="result-title">The measured area</h2>
+              </div>
+              <span class="result-icon" aria-hidden="true">↗</span>
+            </div>
+            <div id="result-content" class="result-content">
+              <span id="area-value" class="area-value">—</span>
+              <span id="area-unit" class="area-unit">square units</span>
+              <p id="result-caption" class="result-caption">Enter three points and calculate to see your result.</p>
+            </div>
+            <div class="plot-wrap">
+              <svg id="plot" class="plot" role="img" aria-label="A preview of your triangle" viewBox="0 0 360 230" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e9ede7" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <rect width="360" height="230" fill="url(#grid)"/>
+                <g id="triangle-drawing"></g>
+              </svg>
+            </div>
+            <p class="plot-caption"><span class="legend-dot"></span> Plot preview · not to scale</p>
+          </section>
+
+          <section class="history-panel panel" aria-labelledby="history-title">
+            <div class="history-heading">
+              <div>
+                <p class="step-label">SAVED ON THIS DEVICE</p>
+                <h2 id="history-title">Recent measurements</h2>
+              </div>
+              <button id="clear-history" class="clear-button" type="button" hidden>Clear</button>
+            </div>
+            <div id="history-list" class="history-list">
+              <p class="empty-history">Your saved measurements will show up here.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Three points. One clear answer.</span>
+        <span>Calculations are saved locally on this computer.</span>
+      </footer>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
